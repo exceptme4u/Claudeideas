@@ -1,0 +1,325 @@
+/* ==============================================
+   SalaryCalc — Main Stylesheet
+   Mobile-first, no framework, minimal & fast
+   ============================================== */
+
+/* === Reset & Base === */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; scroll-behavior: smooth; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #1a1a2e;
+  background: #f8fafc;
+  line-height: 1.6;
+}
+
+a { color: #2563eb; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+img { max-width: 100%; height: auto; display: block; }
+
+/* === Layout === */
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* === Header === */
+.site-header {
+  background: #1a1a2e;
+  color: #fff;
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.site-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.5px;
+}
+.logo:hover { text-decoration: none; color: #60a5fa; }
+
+.main-nav { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+.main-nav a { color: #cbd5e1; font-size: 0.9rem; }
+.main-nav a:hover { color: #fff; text-decoration: none; }
+
+/* === Hero Section === */
+.page-hero {
+  background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%);
+  color: #fff;
+  padding: 2.5rem 0 2rem;
+  text-align: center;
+}
+
+.page-hero h1 {
+  font-size: clamp(1.5rem, 4vw, 2.4rem);
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  line-height: 1.2;
+}
+
+.page-hero p { font-size: 1rem; opacity: 0.85; margin-bottom: 0.75rem; }
+
+.last-updated {
+  display: inline-block;
+  background: rgba(255,255,255,0.15);
+  border-radius: 20px;
+  padding: 0.2rem 0.8rem;
+  font-size: 0.8rem;
+}
+
+/* === Calculator Card === */
+.calculator-section { padding: 2rem 0; }
+
+.calculator-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  padding: 1.5rem;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.input-group { margin-bottom: 1.25rem; }
+.input-group label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0.35rem;
+  color: #374151;
+}
+
+.input-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: stretch;
+}
+
+.input-row input,
+.input-row select {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.2s;
+}
+
+.input-row input:focus,
+.input-row select:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+.toggle-group {
+  display: flex;
+  background: #f1f5f9;
+  border-radius: 8px;
+  padding: 4px;
+  gap: 4px;
+}
+
+.toggle-group button {
+  flex: 1;
+  padding: 0.5rem;
+  border: none;
+  background: transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #64748b;
+  transition: all 0.2s;
+}
+
+.toggle-group button.active {
+  background: #fff;
+  color: #1a1a2e;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+}
+
+.btn-calculate {
+  width: 100%;
+  padding: 0.9rem;
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-calculate:hover { background: #1d4ed8; }
+
+/* === Results === */
+.results-section {
+  margin-top: 1.5rem;
+  display: none;
+}
+.results-section.visible { display: block; }
+
+.net-pay-highlight {
+  text-align: center;
+  padding: 1.25rem;
+  background: #f0fdf4;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+}
+.net-pay-highlight .label { font-size: 0.85rem; color: #6b7280; }
+.net-pay-highlight .amount {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #16a34a;
+  letter-spacing: -1px;
+}
+
+.breakdown-table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+.breakdown-table th, .breakdown-table td {
+  padding: 0.6rem 0.5rem;
+  text-align: left;
+  font-size: 0.9rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+.breakdown-table th { color: #6b7280; font-weight: 600; }
+.breakdown-table .deduction { color: #dc2626; }
+.breakdown-table .total-row td { font-weight: 700; border-top: 2px solid #e5e7eb; }
+
+/* === Chart === */
+.chart-container {
+  display: flex;
+  justify-content: center;
+  margin: 1rem 0;
+}
+#salaryChart { max-width: 200px; max-height: 200px; }
+
+/* === Ad Unit === */
+.ad-unit {
+  margin: 1.5rem auto;
+  text-align: center;
+  max-width: 750px;
+}
+.ad-sidebar { display: none; }
+@media (min-width: 1024px) {
+  .ad-sidebar { display: block; }
+}
+
+/* === Examples Table === */
+.examples-section { padding: 2rem 0; }
+.examples-section h2 { font-size: 1.3rem; font-weight: 700; margin-bottom: 1rem; }
+
+.examples-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.examples-table th {
+  background: #1a1a2e;
+  color: #fff;
+  padding: 0.6rem 0.75rem;
+  text-align: right;
+}
+.examples-table th:first-child { text-align: left; }
+.examples-table td {
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid #f1f5f9;
+  text-align: right;
+}
+.examples-table td:first-child { text-align: left; font-weight: 500; }
+.examples-table tr:nth-child(even) { background: #f8fafc; }
+
+/* === FAQ Section === */
+.faq-section { padding: 2rem 0; }
+.faq-section h2 { font-size: 1.3rem; font-weight: 700; margin-bottom: 1.25rem; }
+
+.faq-item { margin-bottom: 1rem; border: 1px solid #e5e7eb; border-radius: 8px; overflow: hidden; }
+.faq-question {
+  width: 100%;
+  text-align: left;
+  padding: 0.9rem 1rem;
+  background: #fff;
+  border: none;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #1a1a2e;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.faq-question::after { content: '+'; font-size: 1.2rem; color: #2563eb; }
+.faq-question.open::after { content: '−'; }
+.faq-answer { display: none; padding: 0.75rem 1rem 1rem; font-size: 0.9rem; color: #374151; line-height: 1.7; }
+.faq-answer.open { display: block; }
+
+/* === Related Tools === */
+.related-section { padding: 2rem 0; }
+.related-section h2 { font-size: 1.3rem; font-weight: 700; margin-bottom: 1rem; }
+
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.75rem;
+}
+.related-card {
+  display: block;
+  padding: 0.9rem;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #1a1a2e;
+  transition: all 0.2s;
+}
+.related-card:hover {
+  border-color: #2563eb;
+  color: #2563eb;
+  text-decoration: none;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(37,99,235,0.12);
+}
+
+/* === Footer === */
+.site-footer {
+  background: #1a1a2e;
+  color: #94a3b8;
+  padding: 2rem 0;
+  margin-top: 3rem;
+  font-size: 0.85rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.footer-links a { color: #94a3b8; }
+.footer-links a:hover { color: #fff; }
+.footer-disclaimer { margin-bottom: 0.5rem; line-height: 1.6; }
+.footer-copy { color: #64748b; }
+
+/* === Responsive === */
+@media (min-width: 768px) {
+  .calculator-card { padding: 2rem; }
+  .page-hero { padding: 3rem 0 2.5rem; }
+}
+
+@media (max-width: 480px) {
+  .main-nav { display: none; } /* Simplified for now — add hamburger in Phase 2 */
+  .net-pay-highlight .amount { font-size: 1.8rem; }
+}
