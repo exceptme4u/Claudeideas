@@ -184,6 +184,14 @@ Update tax slabs when governments announce new budgets:
 
 ---
 
+## Git Rules (Non-Negotiable)
+
+- **One repo only** — this is the single Git repository for the entire project. Never run `git init` inside any subfolder (cpanel/, skills/, or anywhere else). Doing so creates a nested repo which breaks version control for the whole project.
+- **Always work on the designated branch** — check `git branch` before making any commits
+- **Never commit `node_modules/`, `.env`, or credentials** — none of these should exist in this project anyway given the no-framework rule
+
+---
+
 ## Tech Rules (Non-Negotiable)
 
 - **No JS frameworks** — vanilla JS only. Reason: zero overhead = fastest Core Web Vitals = better ranking
